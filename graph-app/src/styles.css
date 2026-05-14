@@ -1,0 +1,143 @@
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  background: #0f1117;
+  color: #e6e8ec;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+.app {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  height: 100vh;
+}
+
+.canvas-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.toolbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(20, 22, 30, 0.85);
+  padding: 8px 12px;
+  border: 1px solid #2a2d39;
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.toolbar label {
+  font-size: 12px;
+  color: #9ba0ad;
+}
+
+.toolbar select,
+.toolbar input,
+.toolbar button {
+  background: #1a1d27;
+  color: #e6e8ec;
+  border: 1px solid #2a2d39;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.toolbar button { cursor: pointer; }
+.toolbar button:hover { background: #232633; }
+
+.status {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font-size: 12px;
+  color: #6b7180;
+  z-index: 2;
+}
+
+.error {
+  color: #f08a8a;
+}
+
+svg.graph {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+svg.graph .node-label {
+  fill: #c9ccd4;
+  font-size: 11px;
+  pointer-events: none;
+  user-select: none;
+}
+
+svg.graph .node {
+  cursor: pointer;
+  stroke: #0f1117;
+  stroke-width: 1.5;
+}
+
+svg.graph .node.liked { fill: #f3b73b; }
+svg.graph .node.context { fill: #5b6577; }
+svg.graph .node.selected { stroke: #fff; stroke-width: 2.5; }
+
+svg.graph .edge {
+  stroke: #3a3f4d;
+  stroke-opacity: 0.6;
+}
+
+.panel {
+  border-left: 1px solid #1f222b;
+  background: #14161e;
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+.panel h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.panel .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.panel .tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #232633;
+  color: #aab0bd;
+}
+
+.panel .tag.liked {
+  background: #f3b73b;
+  color: #0f1117;
+}
+
+.panel pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 13px;
+  color: #b9bdc9;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.panel .empty {
+  color: #6b7180;
+  font-size: 13px;
+  margin-top: 24px;
+}
